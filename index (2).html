@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEKWAT Coffee Slow bar — Specialty Coffee & Roastery</title>
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้าฟอนต์ Prompt และ Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#bfa094',
+                            600: '#a18072',
+                            700: '#977669',
+                            800: '#846358',
+                            900: '#43302b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-coffee-50 text-stone-800 font-sans antialiased selection:bg-amber-200 selection:text-coffee-900">
+
+    <!-- แถบเมนูนำทาง (Navbar) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-coffee-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- โลโก้ร้าน -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-coffee-900 text-amber-300 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 1v3M10 1v3M14 1v3" />
+                        </svg>
+                    </div>
+                    <span id="nav-brand-name" class="font-bold text-xl tracking-tight text-coffee-900">DEKWAT Coffee Slow bar</span>
+                </a>
+
+                <!-- เมนูสำหรับหน้าจอ Desktop -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="#menu" class="text-sm font-medium text-stone-600 hover:text-coffee-900 transition-colors">เมนูเครื่องดื่ม</a>
+                    <a href="#story" class="text-sm font-medium text-stone-600 hover:text-coffee-900 transition-colors">เรื่องราวของเรา</a>
+                    <a href="#contact" class="text-sm font-medium text-stone-600 hover:text-coffee-900 transition-colors">ติดต่อ & สั่งจอง</a>
+
+                    <!-- ปุ่มเปิดระบบสมาชิก -->
+                    <button id="open-member-btn" type="button" class="px-4 py-2 rounded-full bg-amber-100 text-coffee-900 border border-amber-300/70 text-sm font-semibold hover:bg-amber-200 transition-all flex items-center gap-1.5">
+                        <span>🪪</span>
+                        <span id="nav-member-label">สมัครสมาชิก / เข้าสู่ระบบ</span>
+                    </button>
+
+                    <!-- ปุ่มเปิดโหมดแอดมิน -->
+                    <button id="open-admin-btn" type="button" class="px-4 py-2 rounded-full bg-stone-900 text-amber-300 text-sm font-medium hover:bg-stone-800 shadow-sm flex items-center gap-1.5 transition-all">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>จัดการร้าน (Admin)</span>
+                    </button>
+                </nav>
+
+                <!-- ปุ่มสำหรับหน้าจอมือถือ -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="open-member-btn-mobile" type="button" class="px-3 py-1.5 rounded-full bg-amber-100 text-coffee-900 text-xs font-semibold">
+                        🪪 <span id="mobile-member-label">สมาชิก</span>
+                    </button>
+                    <button id="open-admin-btn-mobile" type="button" class="px-3 py-1.5 rounded-full bg-stone-900 text-amber-300 text-xs font-medium">
+                        ⚙️ Admin
+                    </button>
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl text-stone-600 hover:bg-coffee-100">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- เมนู Dropdown สำหรับมือถือ -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-coffee-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#menu" class="block px-3 py-2 rounded-xl text-stone-700 hover:bg-coffee-50 font-medium">เมนูเครื่องดื่ม</a>
+            <a href="#story" class="block px-3 py-2 rounded-xl text-stone-700 hover:bg-coffee-50 font-medium">เรื่องราวของเรา</a>
+            <a href="#contact" class="block px-3 py-2 rounded-xl text-stone-700 hover:bg-coffee-50 font-medium">ติดต่อ & สั่งจอง</a>
+        </div>
+    </header>
+
+    <!-- ส่วนหัวหลัก (Hero Section) -->
+    <section class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/80 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium">
+                        <span>☕</span>
+                        <span id="hero-badge">Slow Bar & Specialty Coffee ดริปสดใหม่แก้วต่อแก้ว</span>
+                    </div>
+                    <h1 id="hero-title" class="text-3xl sm:text-5xl font-bold text-coffee-900 leading-tight">
+                        ละเมียดละไมในทุกหยดกาแฟ ที่ DEKWAT Coffee Slow bar
+                    </h1>
+                    <p id="hero-subtitle" class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        คัดสรรเมล็ดกาแฟอาราบิก้าแท้ 100% ชงด้วยความพิถีพิถันสไตล์สโลว์บาร์ ดึงเอกลักษณ์รสชาติและกลิ่นหอมตามธรรมชาติออกมาให้คุณได้สัมผัสอย่างเต็มที่
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-coffee-900 text-white font-semibold hover:bg-coffee-800 shadow-lg shadow-coffee-900/20 transition-all text-center">
+                            ดูเมนูแนะนำวันนี้
+                        </a>
+                        <button id="hero-member-cta" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-100 text-coffee-900 border border-amber-300 font-semibold hover:bg-amber-200 transition-all text-center">
+                            🎁 สมัครสมาชิกรับฟรี 10 แต้ม
+                        </button>
+                    </div>
+                </div>
+
+                <!-- รูปภาพปก -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-coffee-200">
+                        <img id="hero-image" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1000x750/43302b/ffffff?text=DEKWAT+Coffee+Slow+bar';" alt="DEKWAT Coffee Slow bar" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-coffee-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg">★</div>
+                                <div>
+                                    <div class="font-bold text-coffee-900 text-sm">4.9 / 5.0 คะแนนรีวิว</div>
+                                    <div class="text-xs text-stone-500">จากคอกาแฟสโลว์บาร์กว่า 1,200+ ท่าน</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนรายการเมนู (Menu Section) -->
+    <section id="menu" class="py-16 sm:py-24 bg-white border-y border-coffee-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-amber-700 font-semibold text-sm uppercase tracking-wider">Our Signature Menu</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-coffee-900 mt-1">เมนูเครื่องดื่มและเบเกอรี่</h2>
+                <p class="text-stone-600 mt-3 text-sm sm:text-base">เลือกดื่มด่ำกับรสชาติที่คุณชื่นชอบ ปรับระดับความหวานและเลือกเมล็ดกาแฟคั่วอ่อน-กลาง-เข้มได้ตามต้องการ</p>
+            </div>
+
+            <!-- ปุ่มกรองหมวดหมู่เมนู -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                <button type="button" data-cat="all" class="cat-btn px-5 py-2.5 rounded-full bg-coffee-800 text-white text-sm font-semibold transition-all shadow-sm">
+                    ทั้งหมด
+                </button>
+                <button type="button" data-cat="coffee" class="cat-btn px-5 py-2.5 rounded-full bg-coffee-100 text-coffee-800 hover:bg-coffee-200 text-sm font-semibold transition-all">
+                    ☕ กาแฟพิเศษ
+                </button>
+                <button type="button" data-cat="non-coffee" class="cat-btn px-5 py-2.5 rounded-full bg-coffee-100 text-coffee-800 hover:bg-coffee-200 text-sm font-semibold transition-all">
+                    🍵 Non-Coffee
+                </button>
+                <button type="button" data-cat="bakery" class="cat-btn px-5 py-2.5 rounded-full bg-coffee-100 text-coffee-800 hover:bg-coffee-200 text-sm font-semibold transition-all">
+                    🥐 เบเกอรี่โฮมเมด
+                </button>
+            </div>
+
+            <!-- ตารางแสดงรายการเมนู (อัปเดตอัตโนมัติจาก JS / Firestore) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- รายการเมนูจะถูกสร้างที่นี่ -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเรื่องราวของร้าน (Story Section) -->
+    <section id="story" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-coffee-900 text-white rounded-3xl p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-xl">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">Slow Bar Philosophy</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold leading-snug">เพราะกาแฟที่ดี ต้องใช้เวลาและความใส่ใจ</h2>
+                    <p class="text-coffee-200 leading-relaxed text-sm sm:text-base">
+                        ที่ DEKWAT Coffee Slow bar เราเชื่อว่าทุกแก้วคือศิลปะ เราจึงเลือกใช้การสกัดแบบ Manual ไม่ว่าจะเป็นการดริป (Pour Over), AeroPress และ Moka Pot เพื่อดึงรสชาติซับซ้อนของเมล็ดกาแฟจากดอยสูงในไทยและต่างประเทศออกมาอย่างสมบูรณ์ที่สุด
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-coffee-800">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-amber-300">100%</div>
+                            <div class="text-xs text-coffee-300 mt-1">เมล็ดอาราบิก้าคัดพิเศษ</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-amber-300">12+</div>
+                            <div class="text-xs text-coffee-300 mt-1">โปรไฟล์เมล็ดกาแฟหมุนเวียน</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-amber-300">100 แต้ม</div>
+                            <div class="text-xs text-coffee-300 mt-1">สมาชิกแลกฟรี 1 แก้วทันที</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border-2 border-coffee-700 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x600/846358/ffffff?text=Slow+Bar+Craft';" alt="Slow bar drip" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนติดต่อและสั่งจองล่วงหน้า (Contact & Order Section) -->
+    <section id="contact" class="py-16 sm:py-24 bg-white border-t border-coffee-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-3xl font-bold text-coffee-900">แวะมาจิบกาแฟ หรือสั่งล่วงหน้า</h2>
+                    <p class="text-stone-600 text-sm sm:text-base">สามารถสั่งเครื่องดื่มล่วงหน้าเพื่อมารับที่หน้าร้าน หรือสอบถามเมล็ดกาแฟประจำสัปดาห์ได้ตลอดเวลา</p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-coffee-50 border border-coffee-100">
+                            <span class="text-2xl">📍</span>
+                            <div>
+                                <div class="font-bold text-coffee-900 text-sm">ที่ตั้งร้าน</div>
+                                <div id="contact-address" class="text-stone-600 text-sm mt-0.5">128 ถนนสุขุมวิท ซอย 24 แขวงคลองตัน เขตคลองเตย กรุงเทพฯ</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-coffee-50 border border-coffee-100">
+                            <span class="text-2xl">⏰</span>
+                            <div>
+                                <div class="font-bold text-coffee-900 text-sm">เวลาเปิด-ปิด</div>
+                                <div id="contact-hours" class="text-stone-600 text-sm mt-0.5">เปิดทุกวัน 07:30 - 18:30 น.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-coffee-50 border border-coffee-100">
+                            <span class="text-2xl">📞</span>
+                            <div>
+                                <div class="font-bold text-coffee-900 text-sm">เบอร์โทร / Line Official</div>
+                                <div id="contact-phone" class="text-stone-600 text-sm mt-0.5">02-123-4567 / Line: @dekwatcoffee</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฟอร์มสั่งเครื่องดื่ม / ติดต่อ -->
+                <div class="lg:col-span-7">
+                    <div class="bg-coffee-50 rounded-3xl p-6 sm:p-10 border border-coffee-200/80 shadow-sm">
+                        <h3 class="text-xl font-bold text-coffee-900 mb-6">ส่งข้อความ / สั่งเครื่องดื่มล่วงหน้า</h3>
+                        <form id="order-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-stone-700 mb-1">ชื่อของคุณ</label>
+                                    <input type="text" required placeholder="เช่น คุณบีม" class="w-full px-4 py-3 rounded-xl bg-white border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-coffee-800">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-stone-700 mb-1">เบอร์โทรศัพท์</label>
+                                    <input type="tel" required placeholder="08X-XXX-XXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-coffee-800">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1">รายละเอียดเมนูที่ต้องการสั่ง / ข้อความ</label>
+                                <textarea rows="3" required placeholder="เช่น Signature Dirty 1 แก้ว หวานน้อย รับเวลา 10:30 น." class="w-full px-4 py-3 rounded-xl bg-white border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-coffee-800"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-coffee-900 text-white font-semibold hover:bg-coffee-800 transition-all shadow-md">
+                                ส่งคำสั่งซื้อ / ข้อความถึงบาริสต้า
+                            </button>
+                            <div id="order-success" class="hidden p-4 rounded-2xl bg-emerald-100 text-emerald-800 text-sm font-medium text-center">
+                                ✅ ได้รับข้อมูลเรียบร้อยแล้ว! บาริสต้ากำลังเตรียมความอร่อยให้คุณครับ
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บ (Footer) -->
+    <footer class="bg-stone-950 text-stone-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2 text-white font-bold">
+                <span>☕</span>
+                <span id="footer-brand-name">DEKWAT Coffee Slow bar</span>
+            </div>
+            <p class="text-xs text-stone-500">© 2026 DEKWAT Coffee Slow bar. สงวนลิขสิทธิ์ทั้งหมด.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- หน้าต่างระบบสมาชิก (Member Registration, Login & Digital Card Modal)   -->
+    <!-- ===================================================================== -->
+    <div id="member-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-coffee-200 my-8">
+            <div class="bg-coffee-900 text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🪪</span>
+                    <h3 class="font-bold text-lg">DEKWAT Slow Bar Member</h3>
+                </div>
+                <button id="close-member-btn" type="button" class="p-1.5 rounded-xl text-coffee-200 hover:text-white hover:bg-coffee-800">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- มุมมองเมื่อยังไม่เข้าสู่ระบบ (สมัครสมาชิก / เข้าสู่ระบบ) -->
+                <div id="member-auth-view">
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-coffee-100 mb-6">
+                        <button id="tab-register-btn" type="button" class="py-2 rounded-xl bg-white text-coffee-900 shadow-sm font-bold text-sm transition-all">
+                            สมัครสมาชิกใหม่
+                        </button>
+                        <button id="tab-login-btn" type="button" class="py-2 rounded-xl text-stone-600 text-sm transition-all">
+                            เข้าสู่ระบบ
+                        </button>
+                    </div>
+
+                    <!-- ฟอร์มสมัครสมาชิก -->
+                    <form id="member-register-form" class="space-y-4">
+                        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs text-center font-medium">
+                            🎁 สมัครสมาชิกวันนี้ รับทันที <strong>10 แต้มต้อนรับ</strong> (สะสมครบ 100 แต้มแลกเครื่องดื่มฟรี 1 แก้ว!)
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1">ชื่อ-นามสกุล หรือ ชื่อเล่น</label>
+                            <input id="reg-name" type="text" required placeholder="เช่น คุณก้อง" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-coffee-800 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1">เบอร์โทรศัพท์ (ใช้เป็นรหัสสมาชิก)</label>
+                            <input id="reg-phone" type="tel" required placeholder="0812345678" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-coffee-800 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1">ตั้งรหัสผ่าน</label>
+                            <input id="reg-password" type="password" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-coffee-800 focus:outline-none">
+                        </div>
+                        <div id="reg-error" class="hidden text-xs text-red-600 font-medium"></div>
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-coffee-900 text-white font-semibold text-sm hover:bg-coffee-800 transition-all shadow-md">
+                            ยืนยันการสมัครสมาชิก
+                        </button>
+                    </form>
+
+                    <!-- ฟอร์มเข้าสู่ระบบ -->
+                    <form id="member-login-form" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1">เบอร์โทรศัพท์ที่ลงทะเบียน</label>
+                            <input id="login-phone" type="tel" required placeholder="0812345678" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-coffee-800 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1">รหัสผ่าน</label>
+                            <input id="login-password" type="password" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-coffee-800 focus:outline-none">
+                        </div>
+                        <div id="login-error" class="hidden text-xs text-red-600 font-medium"></div>
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-coffee-900 text-white font-semibold text-sm hover:bg-coffee-800 transition-all shadow-md">
+                            เข้าสู่ระบบสมาชิก
+                        </button>
+                    </form>
+                </div>
+
+                <!-- มุมมองบัตรสมาชิกดิจิทัล (เมื่อเข้าสู่ระบบแล้ว) -->
+                <div id="member-profile-view" class="hidden space-y-5">
+                    <div class="rounded-2xl bg-gradient-to-br from-coffee-900 via-stone-900 to-coffee-800 text-white p-6 shadow-xl relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <div class="text-xs text-amber-300 uppercase tracking-wider font-semibold">DEKWAT VIP Member</div>
+                                <div id="card-member-name" class="text-xl font-bold mt-1">ชื่อสมาชิก</div>
+                                <div id="card-member-phone" class="text-xs text-coffee-300 mt-0.5">08X-XXX-XXXX</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-coffee-300">แต้มสะสม</div>
+                                <div id="card-member-points" class="text-3xl font-bold text-amber-300">10</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <div class="flex justify-between text-xs text-coffee-200 mb-1.5">
+                                <span>ความคืบหน้าแลกเครื่องดื่มฟรี</span>
+                                <span id="points-progress-text">10 / 100 แต้ม</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-stone-700 rounded-full overflow-hidden">
+                                <div id="points-progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 10%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-stone-500 text-center">แจ้งเบอร์โทรศัพท์กับบาริสต้าหน้าร้านทุกครั้งที่สั่งซื้อเพื่อรับแต้มสะสม</p>
+
+                    <button id="member-logout-btn" type="button" class="w-full py-2.5 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 text-sm font-semibold transition-colors">
+                        ออกจากระบบ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- หน้าต่างระบบหลังบ้าน (Admin Dashboard Modal)                           -->
+    <!-- ===================================================================== -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-stone-50 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-stone-200">
+            <!-- ส่วนหัว Admin Panel -->
+            <div class="bg-stone-900 text-white px-6 py-4 flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">⚙️</span>
+                    <div>
+                        <h2 class="font-bold text-lg leading-tight">ระบบจัดการหลังบ้าน (Admin Dashboard)</h2>
+                        <p class="text-xs text-emerald-400" id="cloud-status-text">☁️ เชื่อมต่อฐานข้อมูลออนไลน์เรียลไทม์แล้ว</p>
+                    </div>
+                </div>
+                <button id="close-admin-btn" type="button" class="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- มุมมองล็อกอินแอดมิน -->
+            <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto w-full text-center my-auto">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-3xl mx-auto mb-4">🔐</div>
+                <h3 class="text-xl font-bold text-stone-900">เข้าสู่ระบบผู้ดูแลร้าน</h3>
+                <p class="text-sm text-stone-500 mt-1 mb-6">กรุณากรอกรหัสผ่านแอดมิน (รหัสทดสอบ: <code class="bg-stone-200 px-1.5 py-0.5 rounded font-bold text-stone-800">1234</code>)</p>
+                <form id="admin-login-form" class="space-y-4">
+                    <input id="admin-password-input" type="password" required placeholder="กรอกรหัสผ่าน 1234" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-center text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-stone-900">
+                    <div id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-stone-900 text-amber-300 font-semibold hover:bg-stone-800 transition-all">
+                        เข้าสู่ระบบจัดการร้าน
+                    </button>
+                </form>
+            </div>
+
+            <!-- มุมมองพื้นที่ทำงานแอดมิน -->
+            <div id="admin-workspace-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- แท็บสลับหมวดหมู่การจัดการ -->
+                <div class="bg-stone-100 px-6 pt-3 border-b border-stone-200 flex gap-2 overflow-x-auto shrink-0">
+                    <button type="button" data-tab="tab-general" class="admin-tab-btn px-4 py-2.5 rounded-t-xl bg-white text-coffee-800 border-t border-x border-stone-200 text-sm font-bold shrink-0">
+                        🏠 ข้อมูลหน้าเพจร้าน
+                    </button>
+                    <button type="button" data-tab="tab-menu" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-stone-600 hover:text-stone-900 text-sm font-bold shrink-0">
+                        ☕ จัดการเมนู (<span id="admin-menu-count">0</span>)
+                    </button>
+                    <button type="button" data-tab="tab-members" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-stone-600 hover:text-stone-900 text-sm font-bold shrink-0">
+                        👥 รายชื่อสมาชิก (<span id="admin-member-tab-count">0</span>)
+                    </button>
+                </div>
+
+                <!-- เนื้อหาแต่ละแท็บ -->
+                <div class="p-6 overflow-y-auto flex-1 space-y-6">
+                    <!-- แท็บ 1: แก้ไขข้อมูลหน้าเพจ -->
+                    <div id="tab-general" class="admin-tab-content space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">ชื่อแบรนด์ร้านกาแฟ</label>
+                                <input id="edit-brand-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">ข้อความป้ายกำกับด้านบน (Badge)</label>
+                                <input id="edit-hero-badge" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">หัวข้อหลัก (Hero Title)</label>
+                            <input id="edit-hero-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">คำอธิบายรอง (Hero Subtitle)</label>
+                            <textarea id="edit-hero-subtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">ลิงก์รูปภาพหน้าปก (Image URL)</label>
+                            <input id="edit-hero-image" type="url" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-stone-200">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">ที่ตั้งร้าน</label>
+                                <input id="edit-contact-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">เวลาเปิด-ปิด</label>
+                                <input id="edit-contact-hours" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">ช่องทางติดต่อ</label>
+                                <input id="edit-contact-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap justify-between items-center gap-3 pt-4">
+                            <button id="reset-default-btn" type="button" class="px-4 py-2.5 rounded-xl bg-stone-200 text-stone-700 hover:bg-stone-300 text-xs font-semibold">
+                                คืนค่าเริ่มต้นทั้งหมด
+                            </button>
+                            <button id="save-general-btn" type="button" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-bold shadow-md">
+                                💾 บันทึกการเปลี่ยนแปลงขึ้นคลาวด์
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- แท็บ 2: จัดการเมนูเครื่องดื่ม -->
+                    <div id="tab-menu" class="admin-tab-content hidden space-y-6">
+                        <form id="add-menu-form" class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+                            <h4 class="font-bold text-sm text-stone-900">➕ เพิ่มเมนูเครื่องดื่ม / เบเกอรี่ใหม่</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input id="new-item-name" type="text" required placeholder="ชื่อเมนู เช่น Iced Americano" class="px-3 py-2 rounded-xl border border-stone-300 text-sm">
+                                <input id="new-item-price" type="number" required placeholder="ราคา (บาท)" class="px-3 py-2 rounded-xl border border-stone-300 text-sm">
+                                <select id="new-item-category" class="px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                                    <option value="coffee">กาแฟพิเศษ</option>
+                                    <option value="non-coffee">Non-Coffee</option>
+                                    <option value="bakery">เบเกอรี่</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input id="new-item-desc" type="text" required placeholder="คำอธิบายสั้นๆ ของเมนู" class="px-3 py-2 rounded-xl border border-stone-300 text-sm">
+                                <input id="new-item-image" type="url" placeholder="ลิงก์รูปภาพ (เว้นว่างได้)" class="px-3 py-2 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-coffee-900 text-white text-xs font-bold hover:bg-coffee-800">
+                                เพิ่มเมนูนี้ลงหน้าร้าน
+                            </button>
+                        </form>
+
+                        <div id="admin-menu-list" class="space-y-2.5">
+                            <!-- รายการเมนูสำหรับแอดมินจะแสดงที่นี่ -->
+                        </div>
+                    </div>
+
+                    <!-- แท็บ 3: จัดการรายชื่อสมาชิกและแต้มสะสม -->
+                    <div id="tab-members" class="admin-tab-content hidden space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-sm text-stone-900">รายชื่อสมาชิกทั้งหมด (ซิงก์ออนไลน์เรียลไทม์)</h4>
+                            <span class="text-xs text-stone-500">กดปุ่ม +10 แต้ม เมื่อลูกค้าซื้อเครื่องดื่มหน้าร้าน</span>
+                        </div>
+                        <div id="admin-members-list" class="space-y-2.5">
+                            <!-- รายชื่อสมาชิกจะแสดงที่นี่ -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- สคริปต์ควบคุมระบบร้านกาแฟ ระบบสมาชิก และ Firebase Cloud Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. ตั้งค่าและเชื่อมต่อ Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dekwat-coffee-slowbar';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUserAuth = null;
+
+        if (firebaseConfig) {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        }
+
+        // 2. ข้อมูลเริ่มต้นของร้านกาแฟ (Default State)
+        const DEFAULT_DATA = {
+            brandName: 'DEKWAT Coffee Slow bar',
+            heroBadge: 'Slow Bar & Specialty Coffee ดริปสดใหม่แก้วต่อแก้ว',
+            heroTitle: 'ละเมียดละไมในทุกหยดกาแฟ ที่ DEKWAT Coffee Slow bar',
+            heroSubtitle: 'คัดสรรเมล็ดกาแฟอาราบิก้าแท้ 100% ชงด้วยความพิถีพิถันสไตล์สโลว์บาร์ ดึงเอกลักษณ์รสชาติและกลิ่นหอมตามธรรมชาติออกมาให้คุณได้สัมผัสอย่างเต็มที่',
+            heroImage: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80',
+            contactAddress: '128 ถนนสุขุมวิท ซอย 24 แขวงคลองตัน เขตคลองเตย กรุงเทพฯ',
+            contactHours: 'เปิดทุกวัน 07:30 - 18:30 น.',
+            contactPhone: '02-123-4567 / Line: @dekwatcoffee',
+            menuItems: [
+                {
+                    id: 1,
+                    name: 'Signature Dirty Coffee',
+                    price: 115,
+                    category: 'coffee',
+                    desc: 'นมสดแช่เย็นจัดท็อปด้วยช็อตเอสเพรสโซ่คั่วกลางเข้ม หอมมันนุ่มละมุน',
+                    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 2,
+                    name: 'Yuzu Espresso Tonic',
+                    price: 125,
+                    category: 'coffee',
+                    desc: 'ความสดชื่นจากส้มยูซุแท้ ผสานกับกาแฟคั่วอ่อนโทนฟรุตตี้และโทนิคซ่า',
+                    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 3,
+                    name: 'Uji Matcha Latte',
+                    price: 130,
+                    category: 'non-coffee',
+                    desc: 'ผงมัทฉะแท้เกรดพิธีการจากเมืองอูจิ ประเทศญี่ปุ่น ตีสดใหม่แก้วต่อแก้ว',
+                    image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 4,
+                    name: 'Classic Butter Croissant',
+                    price: 85,
+                    category: 'bakery',
+                    desc: 'ครัวซองต์เนยสดฝรั่งเศสแท้ อบกรอบนอกนุ่มใน หอมเนยเต็มคำ',
+                    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 5,
+                    name: 'Hand Drip Ethiopia',
+                    price: 140,
+                    category: 'coffee',
+                    desc: 'กาแฟดริปเมล็ดเอธิโอเปีย คั่วอ่อน ให้กลิ่นหอมดอกไม้และเบอร์รี่ป่า',
+                    image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 6,
+                    name: 'Belgian Dark Chocolate',
+                    price: 110,
+                    category: 'non-coffee',
+                    desc: 'ช็อกโกแลตเข้มข้นนำเข้าจากเบลเยียม 70% หวานน้อย กลมกล่อม',
+                    image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80'
+                }
+            ]
+        };
+
+        let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let membersData = [];
+        let currentMemberId = null;
+        let currentFilter = 'all';
+        let isAdminLoggedIn = false;
+
+        // ฟังก์ชันแจ้งเตือนสถานะการบันทึกบนคลาวด์
+        const showAdminToast = (msg = '✅ บันทึกข้อมูลขึ้นระบบคลาวด์เรียบร้อยแล้ว!') => {
+            let toast = document.getElementById('admin-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'admin-toast';
+                toast.className = 'fixed bottom-5 right-5 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-xl font-semibold text-sm transition-all';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        };
+
+        // ฟังก์ชันบันทึกข้อมูลหน้าเว็บและเมนูลง Firestore
+        const saveDataToCloud = async () => {
+            renderSite();
+            renderAdminMenuList();
+            if (!db || !currentUserAuth) return;
+            try {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'shop_config', 'main');
+                await setDoc(settingsRef, siteData);
+                showAdminToast('☁️ ซิงก์ข้อมูลร้านขึ้นคลาวด์สำเร็จ!');
+            } catch (err) {
+                console.error('Error saving shop config:', err);
+                showAdminToast('❌ เกิดข้อผิดพลาดในการบันทึกข้อมูล');
+            }
+        };
+
+        // 3. เริ่มต้นการยืนยันตัวตน Firebase Auth และดึงข้อมูลแบบเรียลไทม์ (onSnapshot)
+        const initCloudSync = async () => {
+            renderSite();
+            if (!auth || !db) {
+                const statusEl = document.getElementById('cloud-status-text');
+                if (statusEl) statusEl.textContent = '⚠️ โหมดทำงานออฟไลน์ (ไม่พบการตั้งค่า Firebase)';
+                return;
+            }
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error('Firebase Auth Error:', error);
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                currentUserAuth = user;
+                if (!user) return;
+
+                // ซิงก์ข้อมูลหน้าเพจ & เมนูร้านกาแฟแบบเรียลไทม์
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'shop_config', 'main');
+                onSnapshot(settingsRef, async (docSnap) => {
+                    if (docSnap.exists()) {
+                        siteData = { ...DEFAULT_DATA, ...docSnap.data() };
+                    } else {
+                        await setDoc(settingsRef, DEFAULT_DATA);
+                    }
+                    renderSite();
+                    if (isAdminLoggedIn) {
+                        populateAdminFields();
+                    }
+                }, (error) => {
+                    console.error('Snapshot config error:', error);
+                });
+
+                // ซิงก์ข้อมูลสมาชิก & แต้มสะสมแบบเรียลไทม์
+                const membersCol = collection(db, 'artifacts', appId, 'public', 'data', 'members');
+                onSnapshot(membersCol, (snapshot) => {
+                    membersData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    membersData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    updateMemberUI();
+                    renderAdminMembersList();
+                }, (error) => {
+                    console.error('Snapshot members error:', error);
+                });
+            });
+        };
+
+        // 4. ฟังก์ชันอัปเดตหน้าเว็บหลักทั้งหมดตามข้อมูลปัจจุบัน
+        const renderSite = () => {
+            document.getElementById('nav-brand-name').textContent = siteData.brandName;
+            document.getElementById('footer-brand-name').textContent = siteData.brandName;
+            document.getElementById('hero-badge').textContent = siteData.heroBadge;
+            document.getElementById('hero-title').textContent = siteData.heroTitle;
+            document.getElementById('hero-subtitle').textContent = siteData.heroSubtitle;
+            document.getElementById('hero-image').src = siteData.heroImage;
+            document.getElementById('contact-address').textContent = siteData.contactAddress;
+            document.getElementById('contact-hours').textContent = siteData.contactHours;
+            document.getElementById('contact-phone').textContent = siteData.contactPhone;
+
+            const menuGrid = document.getElementById('menu-grid');
+            const filteredItems = currentFilter === 'all' 
+                ? siteData.menuItems 
+                : siteData.menuItems.filter(item => item.category === currentFilter);
+
+            const categoryLabels = {
+                'coffee': 'กาแฟพิเศษ',
+                'non-coffee': 'Non-Coffee',
+                'bakery': 'เบเกอรี่'
+            };
+
+            menuGrid.innerHTML = filteredItems.map(item => `
+                <div class="bg-coffee-50/70 rounded-3xl overflow-hidden border border-coffee-100 hover:shadow-xl hover:shadow-coffee-900/5 transition-all group flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-coffee-200">
+                        <img 
+                            src="${item.image}" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/8a5a44/ffffff?text=${encodeURIComponent(item.name)}';"
+                            alt="${item.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-coffee-900 text-xs font-semibold shadow-sm">
+                            ${categoryLabels[item.category] || 'เมนูแนะนำ'}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-2">
+                                <h4 class="font-bold text-xl text-coffee-900">${item.name}</h4>
+                                <span class="font-bold text-lg text-amber-700 shrink-0">฿${item.price}</span>
+                            </div>
+                            <p class="text-stone-600 text-sm leading-relaxed mb-4">${item.desc}</p>
+                        </div>
+                        <a href="#contact" class="w-full py-2.5 rounded-xl bg-white border border-coffee-200 text-coffee-800 font-semibold text-sm text-center hover:bg-coffee-800 hover:text-white transition-colors">
+                            สั่งเมนูนี้
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // 5. ฟังก์ชันจัดการระบบแอดมิน (Admin Panel Logic)
+        const adminModal = document.getElementById('admin-modal');
+        const loginView = document.getElementById('admin-login-view');
+        const workspaceView = document.getElementById('admin-workspace-view');
+
+        const openAdminModal = () => {
+            adminModal.classList.remove('hidden');
+            if (isAdminLoggedIn) {
+                loginView.classList.add('hidden');
+                workspaceView.classList.remove('hidden');
+                populateAdminFields();
+            } else {
+                loginView.classList.remove('hidden');
+                workspaceView.classList.add('hidden');
+            }
+        };
+
+        document.getElementById('open-admin-btn').addEventListener('click', openAdminModal);
+        document.getElementById('open-admin-btn-mobile').addEventListener('click', openAdminModal);
+        document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.add('hidden'));
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById('admin-password-input').value;
+            if (pwd === '1234') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-error').classList.add('hidden');
+                loginView.classList.add('hidden');
+                workspaceView.classList.remove('hidden');
+                populateAdminFields();
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        });
+
+        const populateAdminFields = () => {
+            document.getElementById('edit-brand-name').value = siteData.brandName;
+            document.getElementById('edit-hero-badge').value = siteData.heroBadge;
+            document.getElementById('edit-hero-title').value = siteData.heroTitle;
+            document.getElementById('edit-hero-subtitle').value = siteData.heroSubtitle;
+            document.getElementById('edit-hero-image').value = siteData.heroImage;
+            document.getElementById('edit-contact-address').value = siteData.contactAddress;
+            document.getElementById('edit-contact-hours').value = siteData.contactHours;
+            document.getElementById('edit-contact-phone').value = siteData.contactPhone;
+            renderAdminMenuList();
+            renderAdminMembersList();
+        };
+
+        document.getElementById('save-general-btn').addEventListener('click', () => {
+            siteData.brandName = document.getElementById('edit-brand-name').value.trim() || DEFAULT_DATA.brandName;
+            siteData.heroBadge = document.getElementById('edit-hero-badge').value.trim();
+            siteData.heroTitle = document.getElementById('edit-hero-title').value.trim();
+            siteData.heroSubtitle = document.getElementById('edit-hero-subtitle').value.trim();
+            siteData.heroImage = document.getElementById('edit-hero-image').value.trim() || DEFAULT_DATA.heroImage;
+            siteData.contactAddress = document.getElementById('edit-contact-address').value.trim();
+            siteData.contactHours = document.getElementById('edit-contact-hours').value.trim();
+            siteData.contactPhone = document.getElementById('edit-contact-phone').value.trim();
+            saveDataToCloud();
+        });
+
+        document.getElementById('reset-default-btn').addEventListener('click', () => {
+            siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            populateAdminFields();
+            saveDataToCloud();
+        });
+
+        document.getElementById('add-menu-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('new-item-name').value.trim();
+            const price = Number(document.getElementById('new-item-price').value);
+            const category = document.getElementById('new-item-category').value;
+            const desc = document.getElementById('new-item-desc').value.trim();
+            const image = document.getElementById('new-item-image').value.trim() || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80';
+
+            siteData.menuItems.unshift({
+                id: Date.now(),
+                name,
+                price,
+                category,
+                desc,
+                image
+            });
+
+            e.target.reset();
+            saveDataToCloud();
+        });
+
+        const renderAdminMenuList = () => {
+            const listContainer = document.getElementById('admin-menu-list');
+            document.getElementById('admin-menu-count').textContent = siteData.menuItems.length;
+
+            listContainer.innerHTML = siteData.menuItems.map(item => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/8a5a44/ffffff?text=Coffee';" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div>
+                            <div class="font-bold text-stone-900 text-sm">${item.name}</div>
+                            <div class="text-xs text-stone-500">${item.desc}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                        <label class="text-xs text-stone-500">ราคา ฿</label>
+                        <input type="number" value="${item.price}" data-id="${item.id}" class="admin-price-input w-20 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-semibold text-right">
+                        <button type="button" data-id="${item.id}" class="admin-delete-btn px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold transition-colors">
+                            ลบ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.admin-price-input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const id = Number(e.target.dataset.id);
+                    const targetItem = siteData.menuItems.find(i => i.id === id);
+                    if (targetItem) {
+                        targetItem.price = Number(e.target.value) || 0;
+                        saveDataToCloud();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.admin-delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = Number(e.target.dataset.id);
+                    siteData.menuItems = siteData.menuItems.filter(i => i.id !== id);
+                    saveDataToCloud();
+                });
+            });
+        };
+
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'text-coffee-800', 'border-t', 'border-x', 'border-stone-200');
+                    b.classList.add('text-stone-600');
+                });
+                btn.classList.add('bg-white', 'text-coffee-800', 'border-t', 'border-x', 'border-stone-200');
+                btn.classList.remove('text-stone-600');
+
+                document.querySelectorAll('.admin-tab-content').forEach(content => content.classList.add('hidden'));
+                document.getElementById(btn.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('bg-coffee-800', 'text-white');
+                    b.classList.add('bg-coffee-100', 'text-coffee-800');
+                });
+                btn.classList.add('bg-coffee-800', 'text-white');
+                btn.classList.remove('bg-coffee-100', 'text-coffee-800');
+
+                currentFilter = btn.dataset.cat;
+                renderSite();
+            });
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        document.getElementById('order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            const successBox = document.getElementById('order-success');
+            successBox.classList.remove('hidden');
+            setTimeout(() => successBox.classList.add('hidden'), 5000);
+        });
+
+        // 6. ระบบสมัครสมาชิก (Member Registration, Login & Cloud Points System)
+        const memberModal = document.getElementById('member-modal');
+        const memberAuthView = document.getElementById('member-auth-view');
+        const memberProfileView = document.getElementById('member-profile-view');
+        const regForm = document.getElementById('member-register-form');
+        const loginForm = document.getElementById('member-login-form');
+        const tabRegBtn = document.getElementById('tab-register-btn');
+        const tabLoginBtn = document.getElementById('tab-login-btn');
+
+        const updateMemberUI = () => {
+            const currentUser = membersData.find(m => String(m.id) === String(currentMemberId));
+            const navLabel = document.getElementById('nav-member-label');
+            const mobileLabel = document.getElementById('mobile-member-label');
+            const heroCta = document.getElementById('hero-member-cta');
+
+            if (currentUser) {
+                navLabel.textContent = `${currentUser.name} (${currentUser.points} แต้ม)`;
+                mobileLabel.textContent = `${currentUser.points} แต้ม`;
+                heroCta.textContent = `🪪 บัตรสมาชิกของคุณ (${currentUser.points} แต้ม)`;
+
+                document.getElementById('card-member-name').textContent = currentUser.name;
+                document.getElementById('card-member-phone').textContent = currentUser.phone;
+                document.getElementById('card-member-points').textContent = currentUser.points;
+                document.getElementById('points-progress-text').textContent = `${currentUser.points} / 100 แต้ม`;
+                const pct = Math.min(100, Math.round((currentUser.points / 100) * 100));
+                document.getElementById('points-progress-bar').style.width = `${pct}%`;
+
+                memberAuthView.classList.add('hidden');
+                memberProfileView.classList.remove('hidden');
+            } else {
+                navLabel.textContent = 'สมัครสมาชิก / เข้าสู่ระบบ';
+                mobileLabel.textContent = 'สมาชิก';
+                heroCta.textContent = '🎁 สมัครสมาชิกรับฟรี 10 แต้ม';
+
+                memberAuthView.classList.remove('hidden');
+                memberProfileView.classList.add('hidden');
+            }
+        };
+
+        const openMemberModal = () => {
+            updateMemberUI();
+            memberModal.classList.remove('hidden');
+        };
+
+        document.getElementById('open-member-btn').addEventListener('click', openMemberModal);
+        document.getElementById('open-member-btn-mobile').addEventListener('click', openMemberModal);
+        document.getElementById('hero-member-cta').addEventListener('click', openMemberModal);
+        document.getElementById('close-member-btn').addEventListener('click', () => memberModal.classList.add('hidden'));
+
+        tabRegBtn.addEventListener('click', () => {
+            tabRegBtn.classList.add('bg-white', 'text-coffee-900', 'shadow-sm', 'font-bold');
+            tabLoginBtn.classList.remove('bg-white', 'text-coffee-900', 'shadow-sm', 'font-bold');
+            regForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+
+        tabLoginBtn.addEventListener('click', () => {
+            tabLoginBtn.classList.add('bg-white', 'text-coffee-900', 'shadow-sm', 'font-bold');
+            tabRegBtn.classList.remove('bg-white', 'text-coffee-900', 'shadow-sm', 'font-bold');
+            loginForm.classList.remove('hidden');
+            regForm.classList.add('hidden');
+        });
+
+        // สมัครสมาชิกใหม่ลง Firestore (พร้อมระบบสำรองในหน่วยความจำหากไม่ได้เชื่อมคลาวด์)
+        regForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const errBox = document.getElementById('reg-error');
+
+            if (membersData.some(m => m.phone === phone)) {
+                errBox.textContent = '❌ เบอร์โทรศัพท์นี้ถูกสมัครสมาชิกแล้ว กรุณาเข้าสู่ระบบ';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            const memberId = phone.replace(/[^0-9]/g, '') || String(Date.now());
+            const newMember = {
+                id: memberId,
+                name,
+                phone,
+                password,
+                points: 10,
+                joinedAt: new Date().toLocaleDateString('th-TH'),
+                createdAt: Date.now()
+            };
+
+            if (db && currentUserAuth) {
+                try {
+                    const memberDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'members', memberId);
+                    await setDoc(memberDocRef, newMember);
+                    currentMemberId = memberId;
+                    regForm.reset();
+                    showAdminToast('🎉 สมัครสมาชิกสำเร็จ รับฟรี 10 แต้ม!');
+                } catch (err) {
+                    console.error('Register error:', err);
+                    errBox.textContent = '❌ ไม่สามารถสมัครสมาชิกได้ในขณะนี้';
+                    errBox.classList.remove('hidden');
+                }
+            } else {
+                membersData.unshift(newMember);
+                currentMemberId = memberId;
+                regForm.reset();
+                updateMemberUI();
+                renderAdminMembersList();
+                showAdminToast('🎉 สมัครสมาชิกสำเร็จ รับฟรี 10 แต้ม!');
+            }
+        });
+
+        // เข้าสู่ระบบสมาชิก
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errBox = document.getElementById('login-error');
+
+            const found = membersData.find(m => m.phone === phone && m.password === password);
+            if (!found) {
+                errBox.textContent = '❌ เบอร์โทรศัพท์หรือรหัสผ่านไม่ถูกต้อง';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentMemberId = found.id;
+            loginForm.reset();
+            updateMemberUI();
+        });
+
+        document.getElementById('member-logout-btn').addEventListener('click', () => {
+            currentMemberId = null;
+            updateMemberUI();
+        });
+
+        // แสดงรายชื่อสมาชิกและจัดการแต้มในหน้า Admin Dashboard
+        const renderAdminMembersList = () => {
+            const container = document.getElementById('admin-members-list');
+            document.getElementById('admin-member-tab-count').textContent = membersData.length;
+
+            if (membersData.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-stone-400 text-sm bg-stone-50 rounded-2xl border border-dashed border-stone-200">ยังไม่มีสมาชิกสมัครเข้ามาในระบบ</div>`;
+                return;
+            }
+
+            container.innerHTML = membersData.map(m => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                    <div>
+                        <div class="font-bold text-stone-900">${m.name} <span class="text-xs font-normal text-stone-500">(สมัครเมื่อ ${m.joinedAt})</span></div>
+                        <div class="text-sm text-stone-600">📞 ${m.phone}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-sm">⭐ ${m.points} แต้ม</span>
+                        <button type="button" data-id="${m.id}" class="admin-add-point-btn px-3 py-1.5 rounded-xl bg-coffee-800 text-white text-xs font-semibold hover:bg-coffee-900 transition-colors">
+                            +10 แต้ม
+                        </button>
+                        <button type="button" data-id="${m.id}" class="admin-del-member-btn px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 transition-colors">
+                            ลบ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.admin-add-point-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const id = e.target.dataset.id;
+                    const target = membersData.find(m => String(m.id) === String(id));
+                    if (!target) return;
+
+                    if (db && currentUserAuth) {
+                        try {
+                            const memberDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'members', String(id));
+                            await updateDoc(memberDocRef, { points: (target.points || 0) + 10 });
+                            showAdminToast(`⭐ เพิ่ม +10 แต้มให้ ${target.name} สำเร็จ!`);
+                        } catch (err) {
+                            console.error('Add point error:', err);
+                        }
+                    } else {
+                        target.points = (target.points || 0) + 10;
+                        updateMemberUI();
+                        renderAdminMembersList();
+                        showAdminToast(`⭐ เพิ่ม +10 แต้มให้ ${target.name} สำเร็จ!`);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.admin-del-member-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const id = e.target.dataset.id;
+                    if (db && currentUserAuth) {
+                        try {
+                            const memberDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'members', String(id));
+                            await deleteDoc(memberDocRef);
+                            if (String(currentMemberId) === String(id)) {
+                                currentMemberId = null;
+                            }
+                            showAdminToast('🗑️ ลบข้อมูลสมาชิกเรียบร้อยแล้ว');
+                        } catch (err) {
+                            console.error('Delete member error:', err);
+                        }
+                    } else {
+                        membersData = membersData.filter(m => String(m.id) !== String(id));
+                        if (String(currentMemberId) === String(id)) {
+                            currentMemberId = null;
+                        }
+                        updateMemberUI();
+                        renderAdminMembersList();
+                        showAdminToast('🗑️ ลบข้อมูลสมาชิกเรียบร้อยแล้ว');
+                    }
+                });
+            });
+        };
+
+        // เริ่มทำงานเชื่อมต่อคลาวด์ทันที
+        initCloudSync();
+    </script>
+</body>
+</html>
